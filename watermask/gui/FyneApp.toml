@@ -1,0 +1,12 @@
+appID = "com.photokits.watermark"
+name = "照片日期水印"
+version = "0.1.0"
+build = 1
+icon = ""
+
+[developer]
+  name = "PhotoKits"
+  email = "dev@photokits.local"
+
+
+
