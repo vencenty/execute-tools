@@ -538,9 +538,7 @@ func drawDateWatermark(inPath, outPath, date, color string, pointSize, marginX, 
 		if strings.TrimSpace(opt.FontPath) != "" {
 			args = append(args, "-font", opt.FontPath)
 		}
-		if opt.Kerning != 0 {
-			args = append(args, "-kerning", fmt.Sprintf("%g", opt.Kerning))
-		}
+		// 移除kerning设置，保持自然字符间距
 		// 移除复杂的word-spacing逻辑，改用双空格方案
 		if strings.TrimSpace(opt.StrokeColor) != "" && opt.StrokeWidth > 0 {
 			args = append(args, "-stroke", opt.StrokeColor, "-strokewidth", strconv.Itoa(opt.StrokeWidth))
@@ -588,9 +586,7 @@ func GenerateDateOverlayTIFF(date, color string, pointSize int, opt Options) (st
 	if strings.TrimSpace(opt.FontPath) != "" {
 		args = append(args, "-font", opt.FontPath)
 	}
-	if opt.Kerning != 0 {
-		args = append(args, "-kerning", fmt.Sprintf("%g", opt.Kerning))
-	}
+	// 移除kerning设置，保持自然字符间距
 	// 移除复杂的word-spacing逻辑，改用双空格方案
 	if strings.TrimSpace(opt.StrokeColor) != "" && opt.StrokeWidth > 0 {
 		args = append(args, "-stroke", opt.StrokeColor, "-strokewidth", strconv.Itoa(opt.StrokeWidth))

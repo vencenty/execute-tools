@@ -179,8 +179,8 @@ func main() {
 				dateFormat = "slash"
 			}
 
-			// 数码管字体使用统一的kerning值
-			var previewKerning float64 = 4
+			// 移除kerning，保持自然字符间距
+			var previewKerning float64 = 0
 
 			opt := wm.Options{
 				FontPath:    "/Users/yanchengtian/Workspace/Go/execute-tools/photo-date-watermark/resource/fonts/dseg/DSEG14-Classic/DSEG14Classic-bold.ttf",
@@ -345,12 +345,12 @@ func main() {
 			case "数码管":
 				strokeColor = "rgba(0,0,0,0.65)"
 				strokeWidth = 2
-				kerning = 4
+				kerning = 0 // 移除kerning，保持自然间距
 				// 数码管风格仍使用用户选择的日期格式，但会在渲染时应用数码管样式
 			case "数码管(TIFF)":
 				strokeColor = "rgba(0,0,0,0.65)"
 				strokeWidth = 2
-				kerning = 4
+				kerning = 0 // 移除kerning，保持自然间距
 				useTIFF = true
 				// 数码管风格仍使用用户选择的日期格式，但会在渲染时应用数码管样式
 			default:
